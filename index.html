@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umbral Propiedades — Río Cuarto</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1a17;
+    --stone:#efe9db;
+    --stone-2:#e2dac6;
+    --moss:#37473b;
+    --moss-dark:#263329;
+    --brass:#ab8a52;
+    --brass-light:#c9ac78;
+    --white:#fbf9f4;
+    --line: rgba(27,26,23,0.14);
+    --radius-arch: 340px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--stone);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.serif{ font-family:'Fraunces', serif; font-weight:450; }
+  .mono{ font-family:'Space Mono', monospace; letter-spacing:0.02em; }
+  a{ color:inherit; text-decoration:none; }
+  img{ display:block; max-width:100%; }
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 32px; }
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--moss);
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:""; width:22px; height:1px; background:var(--brass);
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:2px;
+    font-size:14.5px; font-weight:500;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .btn-primary{ background:var(--ink); color:var(--white); }
+  .btn-primary:hover{ background:var(--moss-dark); }
+  .btn-outline{ border-color:var(--ink); color:var(--ink); background:transparent; }
+  .btn-outline:hover{ background:var(--ink); color:var(--white); }
+  .btn-light{ border-color:rgba(251,249,244,0.55); color:var(--white); }
+  .btn-light:hover{ background:var(--white); color:var(--ink); }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* NAV */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    padding:22px 0;
+    transition:background .35s ease, padding .35s ease, box-shadow .35s ease;
+  }
+  header.scrolled{ background:rgba(239,233,219,0.92); backdrop-filter:blur(8px); padding:14px 0; box-shadow:0 1px 0 var(--line); }
+  nav{ display:flex; align-items:center; justify-content:space-between; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:'Fraunces', serif; font-size:21px; font-weight:600; letter-spacing:0.01em; }
+  .logo svg{ width:26px; height:26px; }
+  .navlinks{ display:flex; align-items:center; gap:36px; font-size:14.5px; }
+  .navlinks a{ position:relative; padding-bottom:4px; }
+  .navlinks a::after{
+    content:""; position:absolute; left:0; bottom:0; width:0; height:1px; background:var(--ink);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+  .navcta{ display:none; }
+  @media(min-width:900px){ .navcta{ display:inline-flex; } }
+  .navlinks{ display:none; }
+  @media(min-width:900px){ .navlinks{ display:flex; } }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:168px 0 90px;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1fr; gap:52px; align-items:center;
+  }
+  @media(min-width:960px){ .hero-grid{ grid-template-columns:1.05fr 0.95fr; gap:20px; } }
+  .hero h1{
+    font-size:clamp(34px, 4.6vw, 58px);
+    line-height:1.08;
+    font-weight:450;
+    max-width:11.5ch;
+    letter-spacing:-0.01em;
+  }
+  .hero h1 em{ font-style:italic; color:var(--moss); }
+  .hero p{
+    margin-top:22px; font-size:16.5px; line-height:1.65; color:#3c3a34; max-width:46ch;
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; margin-top:34px; }
+
+  .arch-frame{
+    position:relative;
+    width:100%;
+    max-width:460px;
+    margin:0 auto;
+    aspect-ratio:3/4.1;
+    border-radius: var(--radius-arch) var(--radius-arch) 4px 4px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -22px rgba(27,26,23,0.45);
+  }
+  .arch-frame img{ width:100%; height:100%; object-fit:cover; }
+  .arch-frame::after{
+    content:""; position:absolute; inset:0; border-radius:inherit;
+    box-shadow: inset 0 0 0 1px rgba(251,249,244,0.35);
+  }
+  .arch-tag{
+    position:absolute; left:18px; bottom:18px;
+    background:rgba(27,26,23,0.72); backdrop-filter:blur(4px);
+    color:var(--white); padding:9px 14px; border-radius:2px;
+    font-size:12px; display:flex; align-items:center; gap:8px;
+  }
+  .arch-tag .dot{ width:6px; height:6px; border-radius:50%; background:#8fbf8f; }
+
+  /* search bar */
+  .searchbar{
+    margin-top:56px;
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:22px;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+    box-shadow:0 24px 48px -30px rgba(27,26,23,0.35);
+  }
+  @media(min-width:760px){ .searchbar{ grid-template-columns: 1fr 1fr 1fr auto; align-items:end; } }
+  .field label{ display:block; font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:#6b6a63; margin-bottom:7px; font-family:'Space Mono',monospace; }
+  .field select, .field input{
+    width:100%; border:none; border-bottom:1px solid var(--line); background:transparent;
+    padding:6px 2px; font-size:15px; font-family:'Inter',sans-serif; color:var(--ink);
+  }
+  .field select:focus, .field input:focus{ outline:none; border-color:var(--ink); }
+
+  /* STATS */
+  .stats{ background:var(--ink); color:var(--white); padding:56px 0; }
+  .stats-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:36px; }
+  @media(min-width:760px){ .stats-grid{ grid-template-columns:repeat(4,1fr); } }
+  .stat-num{ font-family:'Fraunces',serif; font-size:clamp(28px,3.2vw,40px); color:var(--brass-light); }
+  .stat-label{ font-size:12.5px; color:rgba(251,249,244,0.65); margin-top:6px; font-family:'Space Mono',monospace; letter-spacing:0.03em; }
+
+  /* SECTION HEADS */
+  .section{ padding:100px 0; }
+  .section-head{ display:flex; flex-direction:column; gap:14px; margin-bottom:52px; max-width:640px; }
+  .section-head h2{ font-size:clamp(28px,3.4vw,40px); font-weight:450; line-height:1.15; }
+
+  /* FILTERS */
+  .filters{ display:flex; gap:10px; margin-top:6px; flex-wrap:wrap; }
+  .filter-btn{
+    font-family:'Space Mono',monospace; font-size:12.5px; letter-spacing:0.03em;
+    padding:9px 16px; border:1px solid var(--ink); border-radius:20px; background:transparent; cursor:pointer;
+    transition:all .2s ease;
+  }
+  .filter-btn.active, .filter-btn:hover{ background:var(--ink); color:var(--white); }
+
+  /* LISTINGS */
+  .listings-grid{ display:grid; grid-template-columns:1fr; gap:34px; }
+  @media(min-width:700px){ .listings-grid{ grid-template-columns:1fr 1fr; } }
+  @media(min-width:1080px){ .listings-grid{ grid-template-columns:1fr 1fr 1fr; } }
+
+  .card{
+    background:var(--white); border:1px solid var(--line);
+    display:flex; flex-direction:column;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .card:hover{ transform:translateY(-6px); box-shadow:0 30px 50px -30px rgba(27,26,23,0.35); }
+  .card-media{ position:relative; aspect-ratio:4/3; overflow:hidden; border-radius:24px 24px 0 0; }
+  .card-media img{ width:100%; height:100%; object-fit:cover; transition:transform .6s ease; }
+  .card:hover .card-media img{ transform:scale(1.06); }
+  .badge{
+    position:absolute; top:14px; left:14px;
+    font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.04em;
+    padding:6px 11px; border-radius:20px; color:var(--white);
+  }
+  .badge.venta{ background:var(--moss); }
+  .badge.alquiler{ background:var(--brass); }
+  .card-code{
+    position:absolute; top:14px; right:14px;
+    font-family:'Space Mono',monospace; font-size:10.5px; color:var(--white);
+    background:rgba(27,26,23,0.55); padding:5px 9px; border-radius:2px;
+  }
+  .card-body{ padding:22px 22px 24px; display:flex; flex-direction:column; gap:10px; flex:1; }
+  .card-title{ font-size:19px; font-weight:450; line-height:1.3; }
+  .card-loc{ font-size:13px; color:#6b6a63; display:flex; align-items:center; gap:6px; }
+  .card-specs{
+    font-family:'Space Mono',monospace; font-size:12px; color:#4a4944;
+    display:flex; gap:12px; flex-wrap:wrap; padding-top:6px; border-top:1px solid var(--line); margin-top:4px;
+  }
+  .card-foot{ display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:14px; }
+  .card-price{ font-family:'Fraunces',serif; font-size:20px; }
+  .card-link{ font-size:13px; font-weight:600; border-bottom:1px solid var(--ink); padding-bottom:2px; }
+
+  /* PROCESO */
+  .proceso{ background:var(--stone-2); }
+  .steps{ display:grid; grid-template-columns:1fr; gap:0; margin-top:10px; }
+  @media(min-width:820px){ .steps{ grid-template-columns:repeat(4,1fr); } }
+  .step{ padding:28px 26px 28px 0; border-top:1px solid rgba(27,26,23,0.22); position:relative; }
+  @media(min-width:820px){ .step{ border-top:none; border-left:1px solid rgba(27,26,23,0.22); padding:4px 24px; } .step:first-child{ border-left:none; padding-left:0; } }
+  .step-code{ font-family:'Space Mono',monospace; font-size:12px; color:var(--brass); }
+  .step h3{ font-size:20px; margin-top:10px; font-weight:450; }
+  .step p{ font-size:14px; line-height:1.6; color:#4a4944; margin-top:10px; }
+
+  /* QUOTE */
+  .quote-section{
+    position:relative; padding:130px 0; color:var(--white);
+    background:linear-gradient(180deg, rgba(27,26,23,0.55), rgba(27,26,23,0.72)), var(--quote-img) center/cover no-repeat;
+  }
+  .quote-mark{
+    width:46px; height:46px; border:2px solid var(--brass-light); border-radius:46px 46px 4px 4px;
+    display:flex; align-items:center; justify-content:center; margin-bottom:26px;
+  }
+  blockquote{
+    font-family:'Fraunces', serif; font-weight:300; font-style:italic;
+    font-size:clamp(24px,3vw,34px); line-height:1.45; max-width:20ch;
+  }
+  .quote-by{ margin-top:26px; font-family:'Space Mono',monospace; font-size:13px; color:rgba(251,249,244,0.75); }
+
+  /* CONTACT */
+  .contact{ padding:110px 0; }
+  .contact-grid{ display:grid; grid-template-columns:1fr; gap:56px; }
+  @media(min-width:900px){ .contact-grid{ grid-template-columns:1fr 1fr; } }
+  .contact h2{ font-size:clamp(28px,3.4vw,40px); max-width:12ch; line-height:1.15; }
+  .contact p{ margin-top:18px; color:#4a4944; max-width:42ch; line-height:1.6; }
+  .info-row{ display:flex; gap:14px; margin-top:26px; font-size:14.5px; }
+  .info-row .k{ font-family:'Space Mono',monospace; font-size:11.5px; color:#6b6a63; min-width:90px; text-transform:uppercase; letter-spacing:0.05em; padding-top:2px; }
+
+  form{ display:flex; flex-direction:column; gap:18px; }
+  .form-row{ display:grid; grid-template-columns:1fr; gap:18px; }
+  @media(min-width:520px){ .form-row.two{ grid-template-columns:1fr 1fr; } }
+  form label{ font-size:11.5px; text-transform:uppercase; letter-spacing:0.06em; color:#6b6a63; font-family:'Space Mono',monospace; display:block; margin-bottom:8px; }
+  form input, form select, form textarea{
+    width:100%; border:1px solid var(--line); background:var(--white);
+    padding:13px 14px; font-size:14.5px; font-family:'Inter',sans-serif; border-radius:2px;
+  }
+  form input:focus, form select:focus, form textarea:focus{ outline:none; border-color:var(--moss); }
+  form textarea{ min-height:110px; resize:vertical; }
+  .form-note{ font-size:12.5px; color:#7a7970; margin-top:2px; }
+  .sent-msg{ display:none; background:var(--moss); color:var(--white); padding:14px 16px; border-radius:2px; font-size:14px; }
+  .sent-msg.show{ display:block; }
+
+  footer{ background:var(--ink); color:rgba(251,249,244,0.75); padding:52px 0 28px; }
+  .footer-top{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:30px; padding-bottom:32px; border-bottom:1px solid rgba(251,249,244,0.12); }
+  .footer-logo{ font-family:'Fraunces',serif; font-size:22px; color:var(--white); }
+  .footer-links{ display:flex; gap:32px; flex-wrap:wrap; font-size:14px; }
+  .footer-bottom{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; padding-top:22px; font-size:12.5px; font-family:'Space Mono',monospace; color:rgba(251,249,244,0.5); }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">
+        <svg viewBox="0 0 26 26" fill="none"><path d="M4 24V12.5C4 7.8 8.1 4 13 4s9 3.8 9 8.5V24" stroke="#1b1a17" stroke-width="2"/><line x1="4" y1="24" x2="22" y2="24" stroke="#1b1a17" stroke-width="2"/></svg>
+        Umbral
+      </a>
+      <div class="navlinks">
+        <a href="#propiedades">Propiedades</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a href="#contacto" class="btn btn-outline navcta">Hablemos</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Inmobiliaria en Río Cuarto, Córdoba</p>
+      <h1 style="margin-top:18px;">Cada casa tiene un <em>umbral</em>. Te ayudamos a cruzarlo.</h1>
+      <p>Tasamos, publicamos y acompañamos cada operación de compra, venta y alquiler en Río Cuarto y la región — con visitas filtradas, papeles en regla y alguien que te contesta el teléfono.</p>
+      <div class="hero-actions">
+        <a href="#propiedades" class="btn btn-primary">Ver propiedades</a>
+        <a href="#contacto" class="btn btn-outline">Quiero tasar mi propiedad</a>
+      </div>
+    </div>
+    <div class="arch-frame reveal">
+      <img src="https://plus.unsplash.com/premium_photo-1746888841338-05a8279d4636?q=80&w=1200&auto=format&fit=crop" alt="Casa moderna entre vegetación">
+      <div class="arch-tag"><span class="dot"></span> Publicada esta semana</div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <form class="searchbar reveal" id="searchForm">
+      <div class="field">
+        <label>Operación</label>
+        <select id="fOperacion">
+          <option value="todas">Venta o alquiler</option>
+          <option value="venta">Venta</option>
+          <option value="alquiler">Alquiler</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Zona</label>
+        <select>
+          <option>Toda Río Cuarto</option>
+          <option>Barrio Alberdi</option>
+          <option>Banda Norte</option>
+          <option>Centro</option>
+          <option>Las Higueras</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Ambientes</label>
+        <select>
+          <option>Indistinto</option>
+          <option>2 ambientes</option>
+          <option>3 ambientes</option>
+          <option>4 o más</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary" style="justify-content:center;">Buscar</button>
+    </form>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="wrap stats-grid">
+    <div class="reveal"><div class="stat-num">17</div><div class="stat-label">Años en Río Cuarto</div></div>
+    <div class="reveal"><div class="stat-num">260+</div><div class="stat-label">Propiedades escrituradas</div></div>
+    <div class="reveal"><div class="stat-num">48 hs</div><div class="stat-label">Tiempo medio de respuesta</div></div>
+    <div class="reveal"><div class="stat-num">4.9/5</div><div class="stat-label">Valoración de clientes</div></div>
+  </div>
+</div>
+
+<section class="section" id="propiedades">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cartera actual</p>
+      <h2>Propiedades seleccionadas para vos</h2>
+      <div class="filters">
+        <button class="filter-btn active" data-filter="todas">Todas</button>
+        <button class="filter-btn" data-filter="venta">Venta</button>
+        <button class="filter-btn" data-filter="alquiler">Alquiler</button>
+      </div>
+    </div>
+
+    <div class="listings-grid" id="listingsGrid">
+
+      <div class="card reveal" data-op="venta">
+        <div class="card-media">
+          <img src="https://plus.unsplash.com/premium_photo-1746888841424-f1504e856323?q=80&w=900&auto=format&fit=crop" alt="Casa moderna con frente vidriado">
+          <span class="badge venta">Venta</span>
+          <span class="card-code mono">COD. RC-114</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Casa moderna con frente vidriado</h3>
+          <p class="card-loc">📍 Barrio Alberdi, Río Cuarto</p>
+          <div class="card-specs">
+            <span>180 m² cub.</span><span>·</span><span>3 amb.</span><span>·</span><span>2 cocheras</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">USD 138.000</span>
+            <a href="#contacto" class="card-link">Consultar →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-op="venta">
+        <div class="card-media">
+          <img src="https://plus.unsplash.com/premium_photo-1746888841748-75d72cb6dd94?q=80&w=900&auto=format&fit=crop" alt="Casa con pileta y parque">
+          <span class="badge venta">Venta</span>
+          <span class="card-code mono">COD. RC-098</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Casa con pileta y parque cerrado</h3>
+          <p class="card-loc">📍 Las Higueras, Río Cuarto</p>
+          <div class="card-specs">
+            <span>240 m² cub.</span><span>·</span><span>4 amb.</span><span>·</span><span>quincho</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">USD 195.000</span>
+            <a href="#contacto" class="card-link">Consultar →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-op="venta">
+        <div class="card-media">
+          <img src="https://plus.unsplash.com/premium_photo-1746888841928-69b3c2970b1d?q=80&w=900&auto=format&fit=crop" alt="Casa con cochera doble y jardín">
+          <span class="badge venta">Venta</span>
+          <span class="card-code mono">COD. RC-131</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Casa con cochera doble y jardín</h3>
+          <p class="card-loc">📍 Banda Norte, Río Cuarto</p>
+          <div class="card-specs">
+            <span>160 m² cub.</span><span>·</span><span>3 amb.</span><span>·</span><span>2 cocheras</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">USD 112.000</span>
+            <a href="#contacto" class="card-link">Consultar →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-op="alquiler">
+        <div class="card-media">
+          <img src="https://plus.unsplash.com/premium_photo-1746888841272-f4df63c840a2?q=80&w=900&auto=format&fit=crop" alt="Departamento con terraza propia">
+          <span class="badge alquiler">Alquiler</span>
+          <span class="card-code mono">COD. RC-206</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Departamento con terraza propia</h3>
+          <p class="card-loc">📍 Centro, Río Cuarto</p>
+          <div class="card-specs">
+            <span>72 m² cub.</span><span>·</span><span>2 amb.</span><span>·</span><span>balcón</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">$ 320.000 /mes</span>
+            <a href="#contacto" class="card-link">Consultar →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-op="venta">
+        <div class="card-media">
+          <img src="https://plus.unsplash.com/premium_photo-1746888841309-04733cf041fe?q=80&w=900&auto=format&fit=crop" alt="Casa con galería vidriada al fondo">
+          <span class="badge venta">Venta</span>
+          <span class="card-code mono">COD. RC-077</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Casa con galería vidriada al fondo</h3>
+          <p class="card-loc">📍 Barrio Alberdi, Río Cuarto</p>
+          <div class="card-specs">
+            <span>150 m² cub.</span><span>·</span><span>3 amb.</span><span>·</span><span>parque</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">USD 124.000</span>
+            <a href="#contacto" class="card-link">Consultar →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal" data-op="alquiler">
+        <div class="card-media">
+          <img src="https://plus.unsplash.com/premium_photo-1746888841237-72fcf8f5cf5b?q=80&w=900&auto=format&fit=crop" alt="Loft renovado a nuevo">
+          <span class="badge alquiler">Alquiler</span>
+          <span class="card-code mono">COD. RC-219</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Loft renovado a nuevo, listo para mudarse</h3>
+          <p class="card-loc">📍 Centro, Río Cuarto</p>
+          <div class="card-specs">
+            <span>58 m² cub.</span><span>·</span><span>1 amb.</span><span>·</span><span>amoblado</span>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">$ 260.000 /mes</span>
+            <a href="#contacto" class="card-link">Consultar →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section proceso" id="proceso">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>De la tasación a la escritura, sin sorpresas</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="step-code">01 — Tasación</span>
+        <h3>Precio real de mercado</h3>
+        <p>Visitamos la propiedad y definimos un valor basado en operaciones comparables de la zona, no en un número aspiracional.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-code">02 — Difusión</span>
+        <h3>Fotos y publicación</h3>
+        <p>Producción fotográfica profesional, ficha completa y publicación en los portales más buscados de la región.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-code">03 — Visitas</span>
+        <h3>Interesados filtrados</h3>
+        <p>Coordinamos cada visita y prequalificamos a los interesados: a tu casa entran compradores serios, no curiosos.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-code">04 — Escritura</span>
+        <h3>Acompañamiento hasta firmar</h3>
+        <p>Trabajamos junto a la escribanía y el banco para que el cierre sea prolijo, a tiempo y sin letra chica.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section" id="nosotros" style="--quote-img:url('https://plus.unsplash.com/premium_photo-1746888841256-aa28caaf8764?q=80&w=1600&auto=format&fit=crop');">
+  <div class="wrap reveal">
+    <div class="quote-mark serif" style="font-size:20px;">"</div>
+    <blockquote>Vendimos la casa de mi abuela en Alberdi en cinco semanas, con gente de confianza en cada visita.</blockquote>
+    <p class="quote-by">MARINA T. — Barrio Alberdi, Río Cuarto</p>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <p class="eyebrow">Contacto</p>
+      <h2 style="margin-top:14px;">¿Vendés, comprás o alquilás? Hablemos.</h2>
+      <p>Contanos qué estás buscando o qué propiedad querés tasar. Te respondemos en menos de 48 horas hábiles.</p>
+      <div class="info-row"><span class="k mono">Oficina</span><span>Bv. Roca 950, Río Cuarto, Córdoba</span></div>
+      <div class="info-row"><span class="k mono">Teléfono</span><span>+54 358 415-0022</span></div>
+      <div class="info-row"><span class="k mono">Horario</span><span>Lun a vie, 9 a 18 hs — sáb 9 a 13 hs</span></div>
+    </div>
+    <div class="reveal">
+      <form id="contactForm">
+        <div class="form-row two">
+          <div>
+            <label>Nombre</label>
+            <input type="text" required placeholder="Tu nombre">
+          </div>
+          <div>
+            <label>Teléfono o email</label>
+            <input type="text" required placeholder="Cómo te contactamos">
+          </div>
+        </div>
+        <div>
+          <label>Me interesa</label>
+          <select>
+            <option>Comprar una propiedad</option>
+            <option>Alquilar una propiedad</option>
+            <option>Tasar / vender mi propiedad</option>
+          </select>
+        </div>
+        <div>
+          <label>Mensaje</label>
+          <textarea placeholder="Contanos qué estás buscando"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="align-self:flex-start;">Enviar consulta</button>
+        <p class="sent-msg" id="sentMsg">Gracias — recibimos tu consulta y te contactamos a la brevedad.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-logo">Umbral Propiedades</div>
+      <div class="footer-links">
+        <a href="#propiedades">Propiedades</a>
+        <a href="#proceso">Cómo trabajamos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Umbral Propiedades — Río Cuarto, Córdoba</span>
+      <span>Martillero y Corredor Público — Col. N.º 1145</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // header background on scroll
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => io.observe(el));
+
+  // listing filter
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('#listingsGrid .card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.dataset.filter;
+      cards.forEach(c => {
+        c.style.display = (f === 'todas' || c.dataset.op === f) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  // search form links to filter
+  document.getElementById('searchForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const op = document.getElementById('fOperacion').value;
+    const target = op === 'todas' ? 'todas' : op;
+    document.querySelector(`.filter-btn[data-filter="${target}"]`).click();
+    document.getElementById('propiedades').scrollIntoView({behavior:'smooth'});
+  });
+
+  // contact form
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    document.getElementById('sentMsg').classList.add('show');
+  });
+</script>
+
+</body>
+</html>
